@@ -40,6 +40,7 @@ export class AppComponent {
  get currentTool(){return this.tools.find(t=>t.id===this.activeTool())||this.tools[0];}
  get words(){return this.input().trim()?this.input().trim().split(/\s+/).length:0;}
  get chars(){return this.input().length;}
+ get readingMinutes(){return this.words?Math.max(1,Math.ceil(this.words/200)):0;}
  get sentences(){return (this.input().match(/[.!?]+/g)||[]).length;}
  @HostListener('window:hashchange') onHash(){this.readHash();}
  ngOnInit(){this.readHash();}
