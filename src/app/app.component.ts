@@ -48,6 +48,7 @@ export class AppComponent {
  navigate(page:string){this.page.set(page);this.search.set('');location.hash=page==='home'?'':'/'+page;}
  openTool(id:string){this.activeTool.set(id);this.input.set('');this.second.set('');this.third.set('');this.output.set('');this.status.set('');this.page.set('tool');location.hash='/tool/'+id;window.scrollTo({top:0,behavior:'smooth'});}
  setSearch(v:string){this.search.set(v);if(v.trim())this.page.set('search');else if(this.page()==='search')this.page.set('home');}
+ openSearch(){this.page.set('search');location.hash='/search';window.scrollTo({top:0,behavior:'smooth'});}
  clear(){this.input.set('');this.second.set('');this.third.set('');this.output.set('');this.status.set('');}
  calculate(){
   const a=Number(this.input()),b=Number(this.second()),c=Number(this.third());
