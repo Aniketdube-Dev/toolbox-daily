@@ -1,0 +1,48 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" (click)="$event.preventDefault();category.set('All tools')"><span class="brand-mark">t<span>.</span></span><span>toolbox<span class="brand-light">daily</span></span></a>
+    <nav class="top-links"><a href="#tools">Explore tools</a><a href="#about">About</a></nav>
+    <a class="github-link" href="https://github.com/Aniketdube-Dev/toolbox-daily" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> YOUR EVERYDAY PRODUCTIVITY KIT</div>
+      <h1>Small tools.<br><span>Big time saved.</span></h1>
+      <p class="hero-copy">A thoughtfully built collection of free online tools to make everyday tasks simpler. No sign-up. No fuss.</p>
+      <a class="hero-cta" href="#tools">Explore all tools <span>↓</span></a>
+      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      <div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✦</div>
+    </section>
+
+    <section class="tool-section" id="tools">
+      <div class="section-heading"><div><div class="eyebrow muted">THE TOOLKIT</div><h2>What do you need today?</h2><p>Pick a tool and get straight to work.</p></div><div class="tool-count">{{filteredTools().length}} tools available</div></div>
+      <div class="toolbar"><div class="search-box"><span>⌕</span><input aria-label="Search tools" placeholder="Search for a tool..." [ngModel]="search()" (ngModelChange)="search.set($event)"></div><div class="filters"><button *ngFor="let c of ['All tools','Text','Developer','Security','Design']" [class.selected]="category()===c" (click)="category.set(c)">{{c}}</button></div></div>
+      <div class="tool-grid">
+        <button class="tool-card" *ngFor="let tool of filteredTools()" (click)="selectTool(tool.id)">
+          <span class="tool-icon" [attr.data-category]="tool.category">{{tool.icon}}</span><span class="tool-card-title">{{tool.name}}</span><span class="tool-card-desc">{{tool.description}}</span><span class="card-arrow">↗</span>
+        </button>
+        <div class="empty-state" *ngIf="filteredTools().length===0">No tools found. Try another search.</div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="workspace-head"><div><div class="eyebrow muted">QUICK WORKSPACE</div><h2>{{currentTool.name}}</h2><p>{{currentTool.description}}</p></div><span class="workspace-icon">{{currentTool.icon}}</span></div>
+      <div class="workspace-body">
+        <ng-container [ngSwitch]="activeTool()">
+          <div *ngSwitchCase="'word'" class="editor-layout"><div class="field-label">YOUR TEXT</div><textarea [ngModel]="input()" (ngModelChange)="input.set($event)" placeholder="Start typing or paste your text here..."></textarea><div class="stats"><div><strong>{{words}}</strong><span>Words</span></div><div><strong>{{chars}}</strong><span>Characters</span></div><div><strong>{{sentences}}</strong><span>Sentences</span></div><div><strong>{{readingTime}}</strong><span>Reading time</span></div></div></div>
+          <div *ngSwitchCase="'password'" class="editor-layout"><div class="field-label">PASSWORD LENGTH <strong>{{passwordLength()}}</strong></div><input class="range" type="range" min="8" max="64" [ngModel]="passwordLength()" (ngModelChange)="passwordLength.set($event)"><div class="checks"><label><input type="checkbox" [ngModel]="includeUpper()" (ngModelChange)="includeUpper.set($event)"> Uppercase</label><label><input type="checkbox" [ngModel]="includeLower()" (ngModelChange)="includeLower.set($event)"> Lowercase</label><label><input type="checkbox" [ngModel]="includeNumbers()" (ngModelChange)="includeNumbers.set($event)"> Numbers</label><label><input type="checkbox" [ngModel]="includeSymbols()" (ngModelChange)="includeSymbols.set($event)"> Symbols</label></div><button class="primary-btn" (click)="generatePassword()">Generate password ✳</button></div>
+          <div *ngSwitchCase="'uuid'" class="editor-layout"><p class="helper-copy">Generate a cryptographically random UUID v4 for your application, database or project.</p><button class="primary-btn" (click)="generateUuid()">Generate UUID ↗</button></div>
+          <div *ngSwitchCase="'color'" class="editor-layout color-layout"><label class="field-label">PICK A COLOR</label><input type="color" [ngModel]="color()" (ngModelChange)="onColorChange($event)"><div class="color-value">{{color()}}</div></div>
+          <div *ngSwitchDefault class="editor-layout"><div class="field-label">INPUT</div><textarea [ngModel]="input()" (ngModelChange)="input.set($event)" [placeholder]="activeTool()==='json'?'Paste your JSON here...':'Enter or paste your text here...'"></textarea><div class="action-row"><button class="primary-btn" (click)="run()">{{activeTool()==='json'?'Format':'Encode / Convert'}} ↗</button><button class="secondary-btn" (click)="decode()">Decode</button><button *ngIf="activeTool()==='json'" class="secondary-btn" (click)="minify()">Minify</button></div></div>
+        </ng-container>
+        <div class="result-panel" *ngIf="output()"><div class="result-head"><span>RESULT</span><button (click)="copy()">{{copied()?'Copied ✓':'Copy result'}}</button></div><pre>{{output()}}</pre></div>
+        <p class="status" *ngIf="status()">{{status()}}</p>
+        <div class="workspace-footer"><span><i></i> Runs locally in your browser</span><button class="text-btn" (click)="clear()">Clear workspace ↺</button></div>
+      </div>
+    </section>
+
+    <section class="trust-row" id="about"><div><span class="trust-icon">⚡</span><strong>Fast by design</strong><p>Get results without the wait.</p></div><div><span class="trust-icon">◈</span><strong>Privacy first</strong><p>Your text stays in your browser.</p></div><div><span class="trust-icon">♡</span><strong>Free to use</strong><p>Useful tools, no account needed.</p></div></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">t<span>.</span></span><span>toolbox<span class="brand-light">daily</span></span></a><span>Made for the little things that make a big difference.</span><span>© 2026 Toolbox Daily</span></footer>
+</div>
